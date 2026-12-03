@@ -157,6 +157,8 @@ variable = 'cw_waf_allowed_' + app.replace('-', '_')
 geo = f'''# CW_WAF_ALLOW_START
 geo $realip_remote_addr ${variable} {{
     default 0;
+    127.0.0.1 1;
+    ::1 1;
     include /etc/nginx/waf-allowedIPs;
     include /etc/nginx/waf-blogvault-IPs;
 }}
